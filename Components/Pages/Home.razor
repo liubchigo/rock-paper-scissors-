@@ -1,0 +1,155 @@
+@page "/"
+@using RockPaperScissors.Services
+@inject IGameService GameService
+
+<div class="game-container">
+    <div class="game-header">
+        <h1>🎮 Rock Paper Scissors Lizard Spock</h1>
+        <div class="rules-section">
+            <p class="rules-text">@GameService.GetGameRules()</p>
+        </div>
+    </div>
+
+    <div class="score-section">
+        <div class="score-card">
+            <h3>🎯 Score</h3>
+            <div class="score-display">
+                <div class="player-score">
+                    <span class="score-label">You</span>
+                    <span class="score-value">@GameService.GameState.PlayerScore</span>
+                </div>
+                <div class="vs-divider">VS</div>
+                <div class="computer-score">
+                    <span class="score-label">Computer</span>
+                    <span class="score-value">@GameService.GameState.ComputerScore</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="choices-section">
+        <h3>Choose your weapon:</h3>
+        <div class="choice-buttons">
+            @foreach (var choice in Enum.GetValues<Services.GameChoice>())
+            {
+                <button class="choice-btn @GetChoiceClass(choice)" 
+                        @onclick="() => MakeChoice(choice)"
+                        disabled="@isPlaying">
+                    <div class="choice-icon">@GetChoiceIcon(choice)</div>
+                    <div class="choice-name">@choice</div>
+                </button>
+            }
+        </div>
+    </div>
+
+    @if (GameService.GameState.LastRound != null)
+    {
+        <div class="result-section">
+            <div class="round-result @GetResultClass(GameService.GameState.LastRound.Result)">
+                <h3>Latest Round</h3>
+                <div class="choices-display">
+                    <div class="player-choice">
+                        <div class="choice-display">
+                            <span class="choice-icon-large">@GetChoiceIcon(GameService.GameState.LastRound.PlayerChoice)</span>
+                            <span>You chose @GameService.GameState.LastRound.PlayerChoice</span>
+                        </div>
+                    </div>
+                    <div class="vs-indicator">VS</div>
+                    <div class="computer-choice">
+                        <div class="choice-display">
+                            <span class="choice-icon-large">@GetChoiceIcon(GameService.GameState.LastRound.ComputerChoice)</span>
+                            <span>Computer chose @GameService.GameState.LastRound.ComputerChoice</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="result-message">
+                    @GameService.GameState.LastRound.ResultMessage
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (GameService.GameState.GameHistory.Any())
+    {
+        <div class="game-actions">
+            <button class="btn btn-secondary" @onclick="ResetGame">
+                🔄 New Game
+            </button>
+        </div>
+
+        <div class="history-section">
+            <h3>📜 Game History</h3>
+            <div class="history-list">
+                @foreach (var round in GameService.GameState.GameHistory.TakeLast(10).Reverse())
+                {
+                    <div class="history-item @GetResultClass(round.Result)">
+                        <div class="history-choices">
+                            <span>@GetChoiceIcon(round.PlayerChoice) vs @GetChoiceIcon(round.ComputerChoice)</span>
+                        </div>
+                        <div class="history-result">
+                            @(round.Result == Services.GameResult.PlayerWins ? "You Won!" : 
+                              round.Result == Services.GameResult.ComputerWins ? "Computer Won" : "Tie")
+                        </div>
+                        <div class="history-time">
+                            @round.PlayedAt.ToString("HH:mm:ss")
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    private bool isPlaying = false;
+
+    private async Task MakeChoice(Services.GameChoice choice)
+    {
+        isPlaying = true;
+        StateHasChanged();
+
+        // Add a small delay for better UX
+        await Task.Delay(500);
+        
+        GameService.PlayRound(choice);
+        isPlaying = false;
+        StateHasChanged();
+    }
+
+    private void ResetGame()
+    {
+        GameService.ResetGame();
+        StateHasChanged();
+    }
+
+    private string GetChoiceIcon(Services.GameChoice choice)
+    {
+        return choice switch
+        {
+            Services.GameChoice.Rock => "🗿",
+            Services.GameChoice.Paper => "📄",
+            Services.GameChoice.Scissors => "✂️",
+            Services.GameChoice.Lizard => "🦎",
+            Services.GameChoice.Spock => "🖖",
+            _ => "❓"
+        };
+    }
+
+    private string GetChoiceClass(Services.GameChoice choice)
+    {
+        if (GameService.GameState.LastRound?.PlayerChoice == choice)
+            return "selected";
+        return "";
+    }
+
+    private string GetResultClass(Services.GameResult result)
+    {
+        return result switch
+        {
+            Services.GameResult.PlayerWins => "player-wins",
+            Services.GameResult.ComputerWins => "computer-wins",
+            Services.GameResult.Tie => "tie",
+            _ => ""
+        };
+    }
+}

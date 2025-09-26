@@ -1,0 +1,16 @@
+﻿<Project>
+  <ItemGroup>
+    <StaticWebAssetEndpoint Include="_content/RockPaperScissors/css/site.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\site.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-zy9HX2uNj0Wl4hn4S/l5xvqNIoqY5wrEf2jhZy1FW7k="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"7615"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022zy9HX2uNj0Wl4hn4S/l5xvqNIoqY5wrEf2jhZy1FW7k=\u0022"},{"Name":"Last-Modified","Value":"Fri, 26 Sep 2025 17:58:45 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/RockPaperScissors/css/site.lfc1z294pi.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\site.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"lfc1z294pi"},{"Name":"integrity","Value":"sha256-zy9HX2uNj0Wl4hn4S/l5xvqNIoqY5wrEf2jhZy1FW7k="},{"Name":"label","Value":"_content/RockPaperScissors/css/site.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"7615"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022zy9HX2uNj0Wl4hn4S/l5xvqNIoqY5wrEf2jhZy1FW7k=\u0022"},{"Name":"Last-Modified","Value":"Fri, 26 Sep 2025 17:58:45 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,12 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Rock-Paper-Scissors Game",
+			"type": "shell",
+			"command": "dotnet run --project RockPaperScissors.csproj",
+			"isBackground": false,
+			"group": "build"
+		}
+	]
+}

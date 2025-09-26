@@ -1,0 +1,125 @@
+{
+  "Version": 1,
+  "Hash": "5JrDJvm4V7GQmOxO2tjmBcqBxoKShk/0+/zonJ50r5E=",
+  "Source": "RockPaperScissors",
+  "BasePath": "_content/RockPaperScissors",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "RockPaperScissors/wwwroot",
+      "Source": "RockPaperScissors",
+      "ContentRoot": "/Users/lgonta/Projects/rock-paper-scissors/wwwroot/",
+      "BasePath": "_content/RockPaperScissors",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "/Users/lgonta/Projects/rock-paper-scissors/wwwroot/css/site.css",
+      "SourceId": "RockPaperScissors",
+      "SourceType": "Discovered",
+      "ContentRoot": "/Users/lgonta/Projects/rock-paper-scissors/wwwroot/",
+      "BasePath": "_content/RockPaperScissors",
+      "RelativePath": "css/site#[.{fingerprint}]?.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "lfc1z294pi",
+      "Integrity": "zy9HX2uNj0Wl4hn4S/l5xvqNIoqY5wrEf2jhZy1FW7k=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/css/site.css"
+    }
+  ],
+  "Endpoints": [
+    {
+      "Route": "css/site.css",
+      "AssetFile": "/Users/lgonta/Projects/rock-paper-scissors/wwwroot/css/site.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "7615"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"zy9HX2uNj0Wl4hn4S/l5xvqNIoqY5wrEf2jhZy1FW7k=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 26 Sep 2025 17:58:45 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-zy9HX2uNj0Wl4hn4S/l5xvqNIoqY5wrEf2jhZy1FW7k="
+        }
+      ]
+    },
+    {
+      "Route": "css/site.lfc1z294pi.css",
+      "AssetFile": "/Users/lgonta/Projects/rock-paper-scissors/wwwroot/css/site.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "7615"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"zy9HX2uNj0Wl4hn4S/l5xvqNIoqY5wrEf2jhZy1FW7k=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 26 Sep 2025 17:58:45 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "lfc1z294pi"
+        },
+        {
+          "Name": "label",
+          "Value": "css/site.css"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-zy9HX2uNj0Wl4hn4S/l5xvqNIoqY5wrEf2jhZy1FW7k="
+        }
+      ]
+    }
+  ]
+}
